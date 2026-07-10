@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">CSDD Signs Trainer</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header th:fragment="topbar" class="topbar">
+    <a class="brand" th:href="@{/}" th:text="#{app.title}">CSDD Signs Trainer</a>
+    <nav class="main-nav">
+        <a th:href="@{/}" th:text="#{nav.catalog}">Signs</a>
+        <a th:href="@{/quiz/custom}" th:text="#{nav.custom}">Custom test</a>
+        <a th:href="@{/quiz/random}" th:text="#{nav.random}">Random test</a>
+    </nav>
+    <nav class="langs">
+        <a th:href="@{/lang/lv}" th:text="#{lang.lv}"
+           th:classappend="${#locale.language == 'lv'} ? 'active'">Latviešu</a>
+        <a th:href="@{/lang/en}" th:text="#{lang.en}"
+           th:classappend="${#locale.language == 'en'} ? 'active'">English</a>
+        <a th:href="@{/lang/ru}" th:text="#{lang.ru}"
+           th:classappend="${#locale.language == 'ru'} ? 'active'">Русский</a>
+    </nav>
+</header>
+</body>
+</html>

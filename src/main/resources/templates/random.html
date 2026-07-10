@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/layout :: head(#{app.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+
+<main class="container narrow">
+    <h1 th:text="#{random.title}">Random test</h1>
+    <p class="muted" th:text="#{random.hint}">How many questions?</p>
+
+    <form th:action="@{/quiz/start/random}" method="get" class="random-form">
+        <input type="number" name="count" id="count" min="1" th:max="${signCount}" value="10" class="num-input">
+        <button type="submit" class="btn primary" th:text="#{random.start}">Start</button>
+    </form>
+
+    <p class="or muted" th:text="#{random.or}">or</p>
+
+    <a class="btn ghost block" th:href="@{/quiz/start/random(count=${signCount})}"
+       th:text="#{random.allBtn(${signCount})}">All signs</a>
+</main>
+</body>
+</html>

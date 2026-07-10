@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/layout :: head(#{app.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+
+<main class="container">
+    <h1 th:text="#{result.title}">Results</h1>
+
+    <div class="score">
+        <div class="score-num"><span th:text="${correct}">0</span> / <span th:text="${total}">0</span></div>
+        <div class="score-pct"><span th:text="${percent}">0</span>%</div>
+    </div>
+    <div class="progress big"><div class="bar" th:style="'width:' + ${percent} + '%'"></div></div>
+
+    <div class="actions center">
+        <a class="btn primary" th:href="@{/quiz/restart}" th:text="#{result.newTest}">New test</a>
+        <a class="btn ghost" th:href="@{/}" th:text="#{result.menu}">Back to menu</a>
+    </div>
+
+    <h2 class="review-title" th:text="#{result.review}">Review your answers</h2>
+    <div class="review">
+        <div class="review-item" th:each="q,it : ${questions}" th:with="ans=${answers[it.index]}">
+            <img class="sign-thumb" th:src="${q.image}" th:alt="${q.name}">
+            <div class="review-body">
+                <p class="review-name"><strong th:text="${q.code}">401</strong> — <span th:text="${q.name}">name</span></p>
+                <p class="review-line">
+                    <span class="label" th:text="#{result.your}">Your answer</span>:
+                    <span th:classappend="${ans != null and ans == q.correctIndex} ? 'ok' : 'bad'"
+                          th:text="${ans != null} ? ${q.options[ans]} : #{result.noAnswer}">—</span>
+                </p>
+                <p class="review-line" th:if="${ans == null or ans != q.correctIndex}">
+                    <span class="label" th:text="#{result.correct}">Correct answer</span>:
+                    <span class="ok" th:text="${q.correctOption}">correct</span>
+                </p>
+                <p class="review-expl" th:text="${q.explanation}">explanation</p>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

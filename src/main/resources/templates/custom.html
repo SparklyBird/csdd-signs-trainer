@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/layout :: head(#{app.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+
+<main class="container">
+    <h1 th:text="#{custom.title}">Custom test — pick signs</h1>
+    <p class="muted" th:text="#{custom.hint}">Choose the signs, then start.</p>
+
+    <div class="filterbar">
+        <select id="categoryFilter" class="filter-select">
+            <option value="" th:text="#{filter.allGroups}">All categories</option>
+            <option th:each="c : ${categories}" th:value="${c}" th:text="#{__${'category.' + c}__}">category</option>
+        </select>
+        <input type="search" id="search" class="filter-search" th:placeholder="#{filter.search}" autocomplete="off">
+    </div>
+
+    <form th:action="@{/quiz/start/custom}" method="post" id="catalogForm">
+        <div class="toolbar">
+            <button type="button" class="btn ghost" id="selectAll" th:text="#{select.selectAll}">Select all</button>
+            <button type="button" class="btn ghost" id="clearAll" th:text="#{select.clear}">Clear</button>
+        </div>
+
+        <div class="sign-grid" id="grid">
+            <label class="sign-tile" th:each="s : ${signs}"
+                   th:attr="data-category=${s.categoryKey},data-text=${#strings.toLowerCase(s.code + ' ' + s.name + ' ' + s.description)}">
+                <input type="checkbox" name="codes" th:value="${s.code}" class="sign-check">
+                <img th:src="${s.image}" th:alt="${s.name}">
+                <span class="cat-badge" th:text="#{__${'category.' + s.categoryKey}__}">category</span>
+                <span class="sign-code" th:text="${s.code}">401</span>
+                <span class="sign-name" th:text="${s.name}">name</span>
+                <span class="sign-desc" th:text="${s.description}">description</span>
+            </label>
+        </div>
+        <p class="empty-msg" id="emptyMsg" hidden th:text="#{filter.noResults}">No signs match.</p>
+
+        <div class="actionbar">
+            <button type="submit" class="btn primary" id="startBtn" disabled>
+                <span th:text="#{catalog.start}">Start test</span> (<span id="selCount">0</span>)
+            </button>
+        </div>
+    </form>
+</main>
+
+<script th:inline="none">
+    (function () {
+        const form = document.getElementById('catalogForm');
+        const tiles = Array.prototype.slice.call(document.querySelectorAll('.sign-tile'));
+        const boxes = tiles.map(function (t) { return t.querySelector('.sign-check'); });
+        const categoryFilter = document.getElementById('categoryFilter');
+        const search = document.getElementById('search');
+        const startBtn = document.getElementById('startBtn');
+        const selCount = document.getElementById('selCount');
+        const emptyMsg = document.getElementById('emptyMsg');
+
+        function applyFilter() {
+            const c = categoryFilter.value;
+            const q = search.value.trim().toLowerCase();
+            let visible = 0;
+            tiles.forEach(function (t) {
+                const okCat = !c || t.getAttribute('data-category') === c;
+                const okText = !q || t.getAttribute('data-text').indexOf(q) !== -1;
+                const show = okCat && okText;
+                t.hidden = !show;
+                t.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            emptyMsg.hidden = visible !== 0;
+            emptyMsg.style.display = visible === 0 ? '' : 'none';
+        }
+        function syncCount() {
+            const n = boxes.filter(function (b) { return b.checked; }).length;
+            selCount.textContent = n;
+            startBtn.disabled = n === 0;
+        }
+        boxes.forEach(function (b) { b.addEventListener('change', syncCount); });
+        categoryFilter.addEventListener('change', applyFilter);
+        search.addEventListener('input', applyFilter);
+        document.getElementById('selectAll').addEventListener('click', function () {
+            tiles.forEach(function (t) { if (!t.hidden) t.querySelector('.sign-check').checked = true; });
+            syncCount();
+        });
+        document.getElementById('clearAll').addEventListener('click', function () {
+            boxes.forEach(function (b) { b.checked = false; });
+            syncCount();
+        });
+        applyFilter();
+        syncCount();
+    })();
+</script>
+</body>
+</html>

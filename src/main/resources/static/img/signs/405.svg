@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Braukt taisni vai pa kreisi">
+  <circle cx="100" cy="100" r="96" fill="#0d5eaf"/>
+  <polygon points="100,44 134,80 112,80 112,150 88,150 88,80 66,80" fill="#fff"/>
+  <polygon points="100,107 72,107 72,94 40,118 72,142 72,129 100,129" fill="#fff"/>
+</svg>

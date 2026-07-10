@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Braukt pa kreisi (pirms zimes)">
+  <circle cx="100" cy="100" r="96" fill="#0d5eaf"/>
+  <polygon points="103,158 125,158 125,75 103,75" fill="#fff"/>
+  <polygon points="114,97 114,75 76,75 76,62 40,86 76,110 76,97" fill="#fff"/>
+</svg>

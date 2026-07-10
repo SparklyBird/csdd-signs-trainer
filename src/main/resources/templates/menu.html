@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/layout :: head(#{app.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+
+<main class="container">
+    <p class="subtitle" th:text="#{menu.subtitle}">Practise the arrow signs.</p>
+    <p class="muted" th:text="#{menu.signsAvailable(${signCount})}">0 signs loaded</p>
+
+    <div class="cards">
+        <a class="card" th:href="@{/quiz/select}">
+            <div class="card-icon">🖼️</div>
+            <h2 th:text="#{mode.custom.title}">Pick signs</h2>
+            <p th:text="#{mode.custom.desc}"></p>
+        </a>
+        <a class="card" th:href="@{/quiz/random}">
+            <div class="card-icon">🎲</div>
+            <h2 th:text="#{mode.random.title}">Random test</h2>
+            <p th:text="#{mode.random.desc}"></p>
+        </a>
+        <a class="card" th:href="@{/quiz/start/all}">
+            <div class="card-icon">📋</div>
+            <h2 th:text="#{mode.all.title}">All signs</h2>
+            <p th:text="#{mode.all.desc}"></p>
+        </a>
+    </div>
+</main>
+</body>
+</html>

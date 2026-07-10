@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/layout :: head(#{app.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+
+<main class="container">
+    <h1 th:text="#{select.title}">Pick the signs to practise</h1>
+    <p class="muted" th:text="#{select.hint}"></p>
+
+    <form th:action="@{/quiz/start/custom}" method="post" id="selectForm">
+        <div class="toolbar">
+            <button type="button" class="btn ghost" id="selectAll" th:text="#{select.selectAll}">Select all</button>
+            <button type="button" class="btn ghost" id="clearAll" th:text="#{select.clear}">Clear</button>
+        </div>
+
+        <div class="sign-grid">
+            <label class="sign-tile" th:each="s : ${signs}">
+                <input type="checkbox" name="codes" th:value="${s.code}" class="sign-check">
+                <img th:src="@{${s.image}}" th:alt="${s.name}">
+                <span class="sign-code" th:text="${s.code}">401</span>
+                <span class="sign-name" th:text="${s.name}">name</span>
+            </label>
+        </div>
+
+        <div class="actions center">
+            <button type="submit" class="btn primary" id="startBtn" th:text="#{select.start}" disabled>Start test</button>
+        </div>
+    </form>
+</main>
+
+<script>
+    (function () {
+        const form = document.getElementById('selectForm');
+        const boxes = Array.prototype.slice.call(form.querySelectorAll('.sign-check'));
+        const startBtn = document.getElementById('startBtn');
+
+        function sync() {
+            startBtn.disabled = !boxes.some(function (b) { return b.checked; });
+        }
+
+        boxes.forEach(function (b) { b.addEventListener('change', sync); });
+        document.getElementById('selectAll').addEventListener('click', function () {
+            boxes.forEach(function (b) { b.checked = true; });
+            sync();
+        });
+        document.getElementById('clearAll').addEventListener('click', function () {
+            boxes.forEach(function (b) { b.checked = false; });
+            sync();
+        });
+        sync();
+    })();
+</script>
+</body>
+</html>

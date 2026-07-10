@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/layout :: head(#{app.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+
+<main class="container narrow">
+    <div class="topline">
+        <span class="muted" th:text="#{quiz.progress(${number}, ${total})}">Question 1 of 10</span>
+        <a class="quit" th:href="@{/quiz/restart}" th:text="#{nav.quit}">Quit</a>
+    </div>
+    <div class="progress"><div class="bar" th:style="'width:' + ${number * 100 / total} + '%'"></div></div>
+
+    <div class="question-card">
+        <img class="sign-large" th:src="${q.image}" th:alt="${q.name}">
+        <p class="sign-code-badge" th:text="#{quiz.signLabel(${q.code})}">Sign 401</p>
+        <h2 class="prompt" th:text="#{quiz.prompt}">What does this sign mean?</h2>
+
+        <!-- Not answered yet: choose an option -->
+        <form th:if="${!answered}" th:action="@{/quiz/answer}" method="post" class="options">
+            <label class="option" th:each="opt,it : ${q.options}">
+                <input type="radio" name="choice" th:value="${it.index}" required>
+                <span th:text="${opt}">option</span>
+            </label>
+            <button type="submit" class="btn primary block" th:text="#{quiz.submit}">Check answer</button>
+        </form>
+
+        <!-- Answered: show correctness + explanation -->
+        <div th:if="${answered}" class="options answered">
+            <div th:each="opt,it : ${q.options}" class="option result"
+                 th:classappend="${it.index == q.correctIndex} ? 'is-correct' : (${chosen != null and it.index == chosen} ? 'is-wrong' : '')">
+                <span class="mark" th:if="${it.index == q.correctIndex}">✓</span>
+                <span class="mark" th:if="${chosen != null and it.index == chosen and it.index != q.correctIndex}">✗</span>
+                <span th:text="${opt}">option</span>
+            </div>
+
+            <p class="verdict" th:classappend="${correct} ? 'ok' : 'bad'"
+               th:text="${correct} ? #{quiz.correct} : #{quiz.wrong}">Correct!</p>
+            <p class="explanation" th:text="${q.explanation}">explanation</p>
+
+            <a class="btn primary block" th:href="@{/quiz/next}"
+               th:text="${lastQuestion} ? #{quiz.finish} : #{quiz.next}">Next</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

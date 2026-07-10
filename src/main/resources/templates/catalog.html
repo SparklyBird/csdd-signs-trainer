@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
+<head th:replace="~{fragments/layout :: head(#{app.title})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+
+<main class="container">
+    <p class="subtitle" th:text="#{catalog.title}">All signs</p>
+    <p class="muted" th:text="#{menu.signsAvailable(${signCount})}">0 signs loaded</p>
+
+    <div class="filterbar">
+        <select id="categoryFilter" class="filter-select">
+            <option value="" th:text="#{filter.allGroups}">All categories</option>
+            <option th:each="c : ${categories}" th:value="${c}" th:text="#{__${'category.' + c}__}">category</option>
+        </select>
+        <input type="search" id="search" class="filter-search" th:placeholder="#{filter.search}" autocomplete="off">
+    </div>
+
+    <div class="sign-grid wide" id="grid">
+        <div class="sign-card" th:each="s : ${signs}"
+             th:attr="data-category=${s.categoryKey},data-text=${#strings.toLowerCase(s.code + ' ' + s.name + ' ' + s.description)}">
+            <img th:src="${s.image}" th:alt="${s.name}">
+            <span class="cat-badge" th:text="#{__${'category.' + s.categoryKey}__}">category</span>
+            <span class="sign-code" th:text="${s.code}">401</span>
+            <span class="sign-name" th:text="${s.name}">name</span>
+            <span class="sign-desc" th:text="${s.description}">description</span>
+        </div>
+    </div>
+    <p class="empty-msg" id="emptyMsg" hidden th:text="#{filter.noResults}">No signs match.</p>
+</main>
+
+<script th:inline="none">
+    (function () {
+        const cards = Array.prototype.slice.call(document.querySelectorAll('.sign-card'));
+        const categoryFilter = document.getElementById('categoryFilter');
+        const search = document.getElementById('search');
+        const emptyMsg = document.getElementById('emptyMsg');
+        function applyFilter() {
+            const c = categoryFilter.value;
+            const q = search.value.trim().toLowerCase();
+            let visible = 0;
+            cards.forEach(function (card) {
+                const okCat = !c || card.getAttribute('data-category') === c;
+                const okText = !q || card.getAttribute('data-text').indexOf(q) !== -1;
+                const show = okCat && okText;
+                card.hidden = !show;
+                card.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            emptyMsg.hidden = visible !== 0;
+            emptyMsg.style.display = visible === 0 ? '' : 'none';
+        }
+        categoryFilter.addEventListener('change', applyFilter);
+        search.addEventListener('input', applyFilter);
+        applyFilter();
+
+        // Keep every sign name on a single line: only the few names too long to fit
+        // are nudged down in size until they fit (down to a readable floor).
+        const names = Array.prototype.slice.call(document.querySelectorAll('.sign-card .sign-name'));
+        const MIN_PX = 8.5;
+        function fitName(el) {
+            el.style.fontSize = '';
+            if (!el.offsetParent) return; // skip hidden (filtered-out) cards
+            let size = parseFloat(getComputedStyle(el).fontSize);
+            let guard = 0;
+            while (el.scrollWidth > el.clientWidth && size > MIN_PX && guard < 60) {
+                size -= 0.5;
+                el.style.fontSize = size + 'px';
+                guard++;
+            }
+        }
+        function fitAll() { names.forEach(fitName); }
+        let resizeTimer;
+        window.addEventListener('resize', function () {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(fitAll, 150);
+        });
+        fitAll();
+        window.addEventListener('load', fitAll);
+    })();
+</script>
+</body>
+</html>
