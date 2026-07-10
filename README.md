@@ -121,3 +121,7 @@ src/main/resources
   templates/                   catalog, custom, random, question, result, fragments/
   static/css/app.css, static/img/signs/401-412.svg (legacy offline arrows, unused by default)
 ```
+
+## 📝 License
+
+Personal use only — see [LICENSE](LICENSE) for details.
