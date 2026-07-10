@@ -7,16 +7,29 @@ licence exam, trilingual (Latvian default, English, Russian).
 
 - **Home = sign catalog (browse only)** — every sign with its image, name and a short
   description. Filter by **category** or search by name/number.
+
+<img width="3801" height="1853" alt="image" src="https://github.com/user-attachments/assets/6facbe26-33c0-4742-8460-463e45c61d60" />
+
 - **Top menu** has the two test types: **Custom test** and **Random test**.
   - **Custom test** — the same grid with checkboxes: filter/search, tick the signs you want,
     and start a test on exactly those.
+
+<img width="3839" height="1852" alt="image" src="https://github.com/user-attachments/assets/07465c0c-e521-4058-bdfe-88afab7fae72" />
+
   - **Random test** — type how many questions you want, or hit **All signs**.
+
+<img width="3839" height="1848" alt="image" src="https://github.com/user-attachments/assets/f574b722-955c-48c1-b3bd-a6b59f36ed64" />
+
 - **Answers translate mid-test** — switch language during a test and the four options change
   language too, not just the surrounding text.
 - **Smart distractors** — the correct option is a real meaning of the shown sign; the wrong
   options are real meanings of *other* signs, preferring the **same category**. Options are also
   de-duplicated by wording, so signs that legitimately share a meaning (lane-direction signs,
   level-crossing countdown posts, parking-layout panels) never appear twice in one question.
+
+<img width="3839" height="1842" alt="image" src="https://github.com/user-attachments/assets/c23a0b6f-5d77-406a-ad8f-b922094bed66" />
+
+<img width="3839" height="1840" alt="image" src="https://github.com/user-attachments/assets/86d2e32c-df4e-427b-9493-f7b7fad1524c" />
 
 ## Sign coverage
 
