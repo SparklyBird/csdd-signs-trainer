@@ -124,4 +124,4 @@ src/main/resources
 
 ## 📝 License
 
-Personal use only — see [LICENSE](LICENSE) for details.
+Personal use only — see [LICENSE](https://github.com/SparklyBird/csdd-signs-trainer/blob/main/LICENSE.txt) for details.
